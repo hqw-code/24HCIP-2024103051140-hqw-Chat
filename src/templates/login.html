@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>登录 - 聊天室 Chat</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;background:#fbeaf0;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.card{background:#fff;border-radius:12px;padding:36px 40px;box-shadow:0 4px 20px rgba(212,83,126,.15);width:320px;border-top:3px solid #d4537e}
+h2{margin:0 0 6px;color:#993556}p.tip{color:#c98ca0;font-size:13px;margin:0 0 22px}
+input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #ed93b1;border-radius:6px;font-size:14px;margin-bottom:14px;outline:none}
+input:focus{border-color:#d4537e;box-shadow:0 0 0 2px rgba(212,83,126,.15)}
+button{width:100%;padding:10px;background:#d4537e;color:#fff;border:0;border-radius:6px;font-size:15px;cursor:pointer}
+button:hover{background:#993556}
+.err{color:#a32d2d;font-size:13px;margin:-6px 0 12px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>聊天室 Chat</h2>
+  <p class="tip">输入昵称即可进入（1~32 位字符）</p>
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  <form method="post" action="/login">
+    <input name="nickname" placeholder="请输入昵称" maxlength="32" autofocus>
+    <button type="submit">进入聊天室</button>
+  </form>
+</div>
+</body>
+</html>
